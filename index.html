@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resumen de Reuniones IA</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="cabecera">
+    <div class="cabecera-interior">
+      <h1>📝 Resumen de Reuniones IA</h1>
+      <p class="subtitulo">
+        Pega la <strong>transcripción</strong> de una reunión y la app genera un
+        <strong>resumen ejecutivo</strong>, la lista de <strong>decisiones</strong>, las
+        <strong>tareas (action items)</strong> con responsable, fecha y prioridad, los
+        <strong>puntos clave</strong> y los temas <strong>pendientes</strong>. Funciona sin
+        conexión ni claves (modo local); admite un LLM real configurable.
+      </p>
+      <span class="etiqueta-modo" id="etiquetaModo">Modo local · sin conexión</span>
+    </div>
+  </header>
+
+  <main class="contenido">
+    <!-- Entrada -->
+    <section class="panel panel-entrada" aria-label="Transcripción">
+      <h2>🎙️ Transcripción</h2>
+      <p class="ayuda">Formato recomendado: una línea por intervención, «Nombre: lo que dijo».</p>
+      <textarea id="entrada" class="area-texto" rows="16"
+        placeholder="Ej:&#10;Ana: Decidimos lanzar la beta el 30/07/2026.&#10;Carlos: Yo me encargo de la documentación para el viernes."></textarea>
+      <div class="fila-botones">
+        <button id="btnEjemplo" class="boton boton-secundario" type="button">🧪 Ejemplo</button>
+        <button id="btnResumir" class="boton" type="button">✨ Resumir reunión</button>
+        <button id="btnLimpiar" class="boton boton-secundario" type="button">Limpiar</button>
+      </div>
+      <div class="conteo" id="conteo">0 líneas</div>
+    </section>
+
+    <!-- Resultados -->
+    <section class="panel panel-resultados" aria-label="Resultados">
+      <div id="avisoVacio" class="aviso-vacio">
+        Pulsa <strong>Ejemplo</strong> y luego <strong>Resumir reunión</strong> para ver el acta.
+      </div>
+
+      <div id="resultados" hidden>
+        <div class="resumen-ejec">
+          <h3>🧠 Resumen ejecutivo</h3>
+          <p id="resumenEjec"></p>
+        </div>
+
+        <div class="bloque">
+          <h3>✅ Decisiones</h3>
+          <ul id="listaDecisiones" class="lista-simple"></ul>
+        </div>
+
+        <div class="bloque">
+          <div class="cabecera-bloque">
+            <h3>📌 Tareas (action items)</h3>
+            <div class="export">
+              <button id="btnJSON" class="boton boton-mini" type="button">⬇ JSON</button>
+              <button id="btnCSV" class="boton boton-mini" type="button">⬇ CSV</button>
+            </div>
+          </div>
+          <table class="tabla-tareas">
+            <thead><tr><th>Tarea</th><th>Responsable</th><th>Fecha</th><th>Prioridad</th></tr></thead>
+            <tbody id="cuerpoTareas"></tbody>
+          </table>
+        </div>
+
+        <div class="dos-columnas">
+          <div class="bloque">
+            <h3>💡 Puntos clave</h3>
+            <ul id="listaPuntos" class="lista-simple"></ul>
+          </div>
+          <div class="bloque">
+            <h3>🅿️ Pendientes (parking lot)</h3>
+            <ul id="listaPendientes" class="lista-simple"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <p>
+      Proyecto de portafolio · Demostración de <strong>resumen de reuniones con IA</strong>:
+      transcripción → resumen, decisiones y <strong>tareas con responsable y fecha</strong>.
+      El <strong>modo real</strong> con una LLM API es opcional (ver <code>.env.example</code>);
+      el modo local funciona 100% en el navegador.
+    </p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
